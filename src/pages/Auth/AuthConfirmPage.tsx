@@ -14,19 +14,20 @@ export default function AuthConfirmPage() {
   const [status, setStatus] = useState<"checking" | "done">("checking");
 
   useEffect(() => {
-    const supabase = getSupabaseClient();
-    if (!supabase) {
+    const client = getSupabaseClient();
+    if (!client) {
       setStatus("done");
       navigate("/login", { replace: true, state: { emailVerified: true } });
       return;
     }
+    const supabaseClient = client;
 
     let cancelled = false;
 
     async function finishConfirm() {
       const {
         data: { session },
-      } = await supabase.auth.getSession();
+      } = await supabaseClient.auth.getSession();
       if (cancelled) return;
       setStatus("done");
       if (session) {

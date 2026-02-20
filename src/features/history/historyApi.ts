@@ -1,6 +1,6 @@
 import { getSupabaseClient } from "../../lib/supabaseClient";
 import { getQrPngBlob } from "../qr/qrRender";
-import type { QrHistoryRecord } from "../qr/qrTypes";
+import type { QrHistoryRecord, QrType } from "../qr/qrTypes";
 import type { HistoryApi, SaveHistoryInput } from "./historyTypes";
 import {
   uploadLogo,
@@ -33,7 +33,6 @@ function buildRecord(input: SaveHistoryInput): Omit<QrHistoryRecord, "createdAt"
       ...input.options,
       wifiPasswordRequired: input.qrType === "wifi",
     },
-    createdAt: "", // filled from DB
   };
 }
 
@@ -81,7 +80,7 @@ export function createHistoryApi(): HistoryApi {
           return {
             id: row.id,
             userId: row.user_id,
-            qrType: row.qr_type,
+            qrType: row.qr_type as QrType,
             payload: row.payload,
             options: {
               bgColor: (opts.bgColor as string) ?? "#ffffff",
