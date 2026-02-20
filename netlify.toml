@@ -1,0 +1,11 @@
+# Tech Spec: Netlify SPA 배포 (또는 public/_redirects 사용)
+# https://docs.netlify.com/routing/redirects/
+
+[build]
+  command = "pnpm build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
